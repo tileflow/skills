@@ -25,8 +25,8 @@ was actually verified. Local map work needs no Tileflow account or API key.
 
 ## 2. Install exact versions
 
-Do not run `npx tileflow` before the package is installed locally: npm's `latest` tag can resolve
-to a stub without the commands below. Never install `latest` or an unpinned range.
+Do not run `npx tileflow` before the package is installed locally: npx would download and run a
+version the project did not choose. Never install `latest` or an unpinned range.
 
 1. Take versions from `packageArtifacts` in the manifest, or from the existing lockfile. Package
    versions differ from each other; do not align them by hand.
@@ -35,7 +35,7 @@ to a stub without the commands below. Never install `latest` or an unpinned rang
    so leaving capture out can pull a newer `@tileflow/core` than the project uses.
 3. Run `npm ls @tileflow/core`, or the project package manager's equivalent. More than one version
    is a broken install: fix it before going on, and do not change the map to compensate.
-4. Do not move past the manifest's versions, even to an `alpha` tag. A newer release can expect
+4. Do not move past the manifest's versions, even when npm has newer ones. A newer release can expect
    tile data that the live service does not serve yet, and the map can lose roads and labels with
    no error.
 
