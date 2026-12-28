@@ -5,7 +5,9 @@ through the locally installed CLI, and pass `--json` where a command offers it.
 
 ## Checks, in order
 
-1. `npx tileflow validate --json`. Correct the reported `path` before anything else.
+1. Run the project’s type check and `npx tileflow validate --json`. Fix reported errors.
+   Inspect the edited path and check nearby inherited settings. For two configs, use
+   `compare configs` with `--summary` if listed in local help.
 2. `npx tileflow capture <scene> --json`. The first run can download the pinned browser. On success
    it writes a PNG and a receipt under `.tileflow/captures/` and prints their paths. Open the image
    and read the receipt for failed resources. A warning that capture requested remote resources is
